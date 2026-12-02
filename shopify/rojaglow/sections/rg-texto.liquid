@@ -1,0 +1,86 @@
+{%- comment -%} RojaGlow: bloque de texto con imagen opcional y tarjetas (problema / identificacion) {%- endcomment -%}
+{{ 'rg.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign img = section.settings.image
+  if img == blank and section.settings.product_photo > 0
+    assign idx = section.settings.product_photo | minus: 1
+    assign m = product.media[idx]
+    if m
+      assign img = m.preview_image
+    endif
+  endif
+  assign with_img = false
+  if img != blank or section.settings.product_photo > 0
+    assign with_img = true
+  endif
+-%}
+<section class="rg rg-sec rg--{{ section.settings.bg }}">
+  <div class="rg-wrap">
+    <div class="rg-ti {% if with_img %}rg-ti--img rg-ti--{{ section.settings.image_side }}{% else %}rg-ti--center{% endif %}">
+      {%- if with_img -%}
+        <div class="rg-ti__media">
+          {%- if img != blank -%}
+            {{ img | image_url: width: 1100 | image_tag: widths: '390, 600, 800, 1100', sizes: '(min-width: 990px) 540px, 100vw', loading: 'lazy', alt: section.settings.image_alt | default: product.title }}
+          {%- else -%}
+            {{ 'product-2' | placeholder_svg_tag: 'rg-ph' }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="rg-ti__body">
+        {%- if section.settings.heading != blank -%}<h2 class="rg-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- assign in_cards = false -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'card' -%}
+            {%- unless in_cards -%}<div class="rg-cards">{%- assign in_cards = true -%}{%- endunless -%}
+            <div class="rg-card" {{ block.shopify_attributes }}>
+              <span class="rg-card__e" aria-hidden="true">{{ block.settings.emoji }}</span>
+              <div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div>
+            </div>
+            {%- if forloop.last -%}</div>{%- endif -%}
+          {%- else -%}
+            {%- if in_cards -%}</div>{%- assign in_cards = false -%}{%- endif -%}
+            {%- case block.type -%}
+              {%- when 'paragraph' -%}
+                <div class="rg-ti__p rg-rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+              {%- when 'quote' -%}
+                <p class="rg-quote" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+              {%- when 'highlight' -%}
+                <div class="rg-hl rg-rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+              {%- when 'button' -%}
+                <div {{ block.shopify_attributes }}><a class="rg-btn" href="{{ block.settings.link | default: '#rg-comprar' }}">{{ block.settings.label | escape }}</a></div>
+            {%- endcase -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RojaGlow · Texto e imagen",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "Título" },
+    { "type": "image_picker", "id": "image", "label": "Imagen" },
+    { "type": "range", "id": "product_photo", "label": "Si no subes imagen, usar la foto nº del producto (0 = sin imagen)", "min": 0, "max": 10, "step": 1, "default": 0 },
+    { "type": "text", "id": "image_alt", "label": "Texto alternativo de la imagen" },
+    { "type": "select", "id": "image_side", "label": "Imagen en escritorio", "options": [ { "value": "left", "label": "Izquierda" }, { "value": "right", "label": "Derecha" } ], "default": "left" },
+    { "type": "select", "id": "bg", "label": "Fondo", "options": [ { "value": "white", "label": "Blanco" }, { "value": "cream", "label": "Crema" }, { "value": "blush", "label": "Rosado" } ], "default": "cream" }
+  ],
+  "blocks": [
+    { "type": "paragraph", "name": "Párrafo", "settings": [ { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Texto</p>" } ] },
+    { "type": "card", "name": "Tarjeta", "settings": [
+      { "type": "text", "id": "emoji", "label": "Emoji", "default": "✨" },
+      { "type": "text", "id": "title", "label": "Título", "default": "Título" },
+      { "type": "textarea", "id": "text", "label": "Texto", "default": "Texto" }
+    ] },
+    { "type": "quote", "name": "Frase destacada", "settings": [ { "type": "text", "id": "text", "label": "Frase", "default": "Frase" } ] },
+    { "type": "highlight", "name": "Recuadro", "settings": [ { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Texto</p>" } ] },
+    { "type": "button", "name": "Botón", "settings": [
+      { "type": "text", "id": "label", "label": "Texto", "default": "Quiero probarlas" },
+      { "type": "url", "id": "link", "label": "Enlace (vacío = sube al botón de compra)" }
+    ] }
+  ],
+  "presets": [{ "name": "RojaGlow · Texto e imagen" }]
+}
+{% endschema %}

@@ -1,0 +1,404 @@
+{
+  "sections": {
+    "topbar": {
+      "type": "rg-topbar",
+      "settings": {
+        "text": "<b>Envío gratis</b> en 2-5 días laborables · Pago contrarreembolso disponible",
+        "bg": "#2B1E1B",
+        "color": "#FFFFFF"
+      }
+    },
+    "main": {
+      "type": "rg-producto",
+      "settings": {},
+      "blocks": {
+        "ben_1": {
+          "type": "benefit",
+          "settings": {
+            "emoji": "👁️",
+            "text": "Reduce el <strong>aspecto de ojeras y bolsas</strong>"
+          }
+        },
+        "ben_2": {
+          "type": "benefit",
+          "settings": {
+            "emoji": "⏱️",
+            "text": "Sesiones de <strong>10 minutos</strong> para una mirada más descansada"
+          }
+        },
+        "ben_3": {
+          "type": "benefit",
+          "settings": {
+            "emoji": "🌸",
+            "text": "<strong>Cómodo y sin dolor</strong>: solo un cosquilleo suave"
+          }
+        },
+        "ben_4": {
+          "type": "benefit",
+          "settings": {
+            "emoji": "🛋️",
+            "text": "<strong>Manos libres</strong>: úsalas mientras ves la tele"
+          }
+        },
+        "info_envio": {
+          "type": "info",
+          "settings": {
+            "emoji": "🚚",
+            "title": "Envío gratis y rápido",
+            "text": "<p>Gratis en 2-5 días laborables a península, Baleares y Portugal.</p>",
+            "open": false
+          }
+        },
+        "info_dev": {
+          "type": "info",
+          "settings": {
+            "emoji": "↩️",
+            "title": "Devoluciones",
+            "text": "<p>Tienes 14 días desde que lo recibes para devolverlo. El envío de vuelta corre a cargo del cliente.</p>",
+            "open": false
+          }
+        },
+        "info_pago": {
+          "type": "info",
+          "settings": {
+            "emoji": "💶",
+            "title": "Pago contrarreembolso",
+            "text": "<p>Pagas cuando te llega el pedido, sin adelantar nada. También puedes pagar online de forma segura.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "ben_1",
+        "ben_2",
+        "ben_3",
+        "ben_4",
+        "info_envio",
+        "info_dev",
+        "info_pago"
+      ]
+    },
+    "comunidad": {
+      "type": "rg-ugc",
+      "settings": {
+        "heading": "Únete a la comunidad RojaGlow",
+        "text": "Personas como tú enseñando su rutina de 10 minutos, tal cual, sin filtros.",
+        "bg": "white"
+      },
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3"
+      ]
+    },
+    "problema": {
+      "type": "rg-texto",
+      "settings": {
+        "heading": "Nada de lo que has probado ha funcionado",
+        "product_photo": 0,
+        "image_side": "left",
+        "bg": "cream"
+      },
+      "blocks": {
+        "p_intro": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Te suena, ¿verdad? Has probado de todo y cada mañana siguen ahí.</p>"
+          }
+        },
+        "c_cuchara": {
+          "type": "card",
+          "settings": {
+            "emoji": "🥄",
+            "title": "Cucharas frías",
+            "text": "Alivian un rato al levantarte. A los diez minutos, todo sigue igual."
+          }
+        },
+        "c_pepino": {
+          "type": "card",
+          "settings": {
+            "emoji": "🥒",
+            "title": "Rodajas de pepino",
+            "text": "Refrescan, sí. Pero no cambian el aspecto de tus ojeras."
+          }
+        },
+        "c_corrector": {
+          "type": "card",
+          "settings": {
+            "emoji": "💄",
+            "title": "Corrector",
+            "text": "Las tapa al salir de casa. A media tarde se cuartea y se nota más que la ojera."
+          }
+        },
+        "p_hl": {
+          "type": "highlight",
+          "settings": {
+            "text": "<p>Esos trucos solo <strong>enfrían o tapan</strong>. RojaGlow va un paso más allá: combina <strong>luz LED roja de 630 nm</strong>, <strong>microcorrientes EMS</strong> y una <strong>vibración suave</strong> para cuidar el contorno de ojos y reducir el aspecto de ojeras y bolsas con el uso constante.</p>"
+          }
+        },
+        "p_btn": {
+          "type": "button",
+          "settings": {
+            "label": "Quiero probarlas"
+          }
+        }
+      },
+      "block_order": [
+        "p_intro",
+        "c_cuchara",
+        "c_pepino",
+        "c_corrector",
+        "p_hl",
+        "p_btn"
+      ]
+    },
+    "identificacion": {
+      "type": "rg-texto",
+      "settings": {
+        "heading": "Deja de esconder tus ojeras",
+        "product_photo": 2,
+        "image_side": "left",
+        "bg": "blush"
+      },
+      "blocks": {
+        "i_1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Te miras al espejo por la mañana y la cara dice «no he dormido», aunque hayas dormido ocho horas.</p>"
+          }
+        },
+        "i_2": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Evitas las fotos de cerca. Buscas siempre el ángulo bueno. Y cuando alguien te suelta el típico <strong>«pareces cansada»</strong>, te sienta fatal.</p>"
+          }
+        },
+        "i_3": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>No es falta de ganas. Es que lo que has usado hasta ahora no estaba pensado para esto.</p>"
+          }
+        },
+        "i_q": {
+          "type": "quote",
+          "settings": {
+            "text": "10 minutos al día, en el sofá. Y ese efecto buena cara, sin retoques."
+          }
+        },
+        "i_btn": {
+          "type": "button",
+          "settings": {
+            "label": "Quiero mi mirada descansada"
+          }
+        }
+      },
+      "block_order": [
+        "i_1",
+        "i_2",
+        "i_3",
+        "i_q",
+        "i_btn"
+      ]
+    },
+    "pasos": {
+      "type": "rg-pasos",
+      "settings": {
+        "heading": "Así de fácil, en 3 pasos",
+        "text": "Inalámbricas, ligeras (45 g) y sin cables mientras las usas.",
+        "bg": "white"
+      },
+      "blocks": {
+        "s_1": {
+          "type": "step",
+          "settings": {
+            "title": "Cárgalas",
+            "text": "Conéctalas por USB. Al ser inalámbricas, te las llevas al sofá, a la cama o de viaje."
+          }
+        },
+        "s_2": {
+          "type": "step",
+          "settings": {
+            "title": "Póntelas 10 minutos",
+            "text": "Elige una de las 3 intensidades, cierra los ojos y relájate. Se apagan solas a los 10 minutos."
+          }
+        },
+        "s_3": {
+          "type": "step",
+          "settings": {
+            "title": "Nota la diferencia",
+            "text": "Úsalas a diario. Con constancia, notarás una mirada más descansada y ese efecto buena cara."
+          }
+        }
+      },
+      "block_order": [
+        "s_1",
+        "s_2",
+        "s_3"
+      ]
+    },
+    "resultados": {
+      "type": "rg-resultados",
+      "settings": {
+        "heading": "Lo que nos cuentan después de unas semanas",
+        "note": "*Basado en encuestas a nuestros clientes.",
+        "hide_pending": true,
+        "bg": "blush"
+      },
+      "blocks": {
+        "r_1": {
+          "type": "stat",
+          "settings": {
+            "value": "[XX %]",
+            "text": "nota la mirada más descansada"
+          }
+        },
+        "r_2": {
+          "type": "stat",
+          "settings": {
+            "value": "[XX %]",
+            "text": "ve menos marcado el aspecto de sus ojeras"
+          }
+        },
+        "r_3": {
+          "type": "stat",
+          "settings": {
+            "value": "[XX %]",
+            "text": "nota menos aspecto de bolsas por la mañana"
+          }
+        },
+        "r_4": {
+          "type": "stat",
+          "settings": {
+            "value": "[XX %]",
+            "text": "las recomendaría a alguien cercano"
+          }
+        }
+      },
+      "block_order": [
+        "r_1",
+        "r_2",
+        "r_3",
+        "r_4"
+      ]
+    },
+    "resenas": {
+      "type": "rg-resenas",
+      "settings": {
+        "heading": "Opiniones de la comunidad RojaGlow",
+        "bg": "cream",
+        "empty_text": "<p>Todavía no hay opiniones. Cuando recibas tus RojaGlow, cuéntanos qué tal: tu experiencia ayuda a otras personas a decidir.</p>"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "faq": {
+      "type": "rg-faq",
+      "settings": {
+        "heading": "Preguntas frecuentes",
+        "cta": "Quiero mis RojaGlow",
+        "bg": "white"
+      },
+      "blocks": {
+        "q_1": {
+          "type": "qa",
+          "settings": {
+            "question": "¿Cómo funciona la luz roja?",
+            "answer": "<p>RojaGlow emite luz LED roja de 630 nm sobre el contorno de ojos. A la vez, unas microcorrientes EMS muy suaves y una ligera vibración trabajan la zona como un pequeño masaje. Es una rutina de cuidado estético para reducir el aspecto de ojeras y bolsas y lograr una mirada más descansada. No es un tratamiento médico.</p>"
+          }
+        },
+        "q_2": {
+          "type": "qa",
+          "settings": {
+            "question": "¿Cuánto tarda en notarse?",
+            "answer": "<p>Cada piel es distinta, así que no te vamos a dar una fecha. Lo que de verdad marca la diferencia es la constancia: 10 minutos al día, todos los días, durante varias semanas.</p>"
+          }
+        },
+        "q_3": {
+          "type": "qa",
+          "settings": {
+            "question": "¿Duele?",
+            "answer": "<p>No. Las microcorrientes se notan como un cosquilleo suave y la vibración es ligera. Empieza por la intensidad más baja y súbela solo si te resulta cómoda.</p>"
+          }
+        },
+        "q_4": {
+          "type": "qa",
+          "settings": {
+            "question": "¿Puedo usarlas con gafas o lentillas?",
+            "answer": "<p>Quítate las gafas y las lentillas antes de cada sesión. RojaGlow se coloca directamente sobre la zona de los ojos.</p>"
+          }
+        },
+        "q_5": {
+          "type": "qa",
+          "settings": {
+            "question": "Tengo la piel sensible, ¿puedo usarlas?",
+            "answer": "<p>Empieza con la intensidad más baja y úsalas sobre la piel limpia y seca. Si notas rojez o molestias que no se van, deja de usarlas. Si tienes heridas, irritación o alguna afección en la zona, consulta antes con tu médico.</p>"
+          }
+        },
+        "q_6": {
+          "type": "qa",
+          "settings": {
+            "question": "¿Y si tengo algún problema en los ojos?",
+            "answer": "<p>Si tienes cualquier problema ocular, te han operado de la vista hace poco o sigues algún tratamiento, consulta antes con tu oftalmólogo. RojaGlow es un producto de cuidado estético y no sustituye ningún tratamiento médico.</p><p>Tampoco las uses sin consultar a tu médico si estás embarazada, llevas marcapasos u otro implante electrónico o tienes epilepsia.</p>"
+          }
+        },
+        "q_7": {
+          "type": "qa",
+          "settings": {
+            "question": "¿Cómo se cargan? ¿Cuánto dura la batería?",
+            "answer": "<p>Son inalámbricas y se cargan por USB. Cada sesión dura 10 minutos y se apagan solas, así que no tienes que estar pendiente. Tienen 3 niveles de intensidad y pesan solo 45 g.</p>"
+          }
+        },
+        "q_8": {
+          "type": "qa",
+          "settings": {
+            "question": "¿Cuánto tarda el envío? ¿Puedo pagar contrarreembolso?",
+            "answer": "<p>El envío es gratis y tarda de 2 a 5 días laborables a península, Baleares y Portugal. Puedes pagar contrarreembolso, cuando te llega el pedido, o pagar online de forma segura.</p>"
+          }
+        },
+        "q_9": {
+          "type": "qa",
+          "settings": {
+            "question": "¿Y si no me convencen?",
+            "answer": "<p>Tienes 14 días desde que recibes el pedido para devolverlo. Escríbenos a hola@acierto.store y te explicamos cómo hacerlo. El envío de vuelta corre a cargo del cliente.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8",
+        "q_9"
+      ]
+    }
+  },
+  "order": [
+    "topbar",
+    "main",
+    "comunidad",
+    "problema",
+    "identificacion",
+    "pasos",
+    "resultados",
+    "resenas",
+    "faq"
+  ]
+}

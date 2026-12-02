@@ -1,0 +1,318 @@
+{%- comment -%}
+  RojaGlow: bloque principal de compra (galeria + compra + desplegables + barra fija en movil).
+  Pack de 2:
+  - Si el producto tiene una 2.a variante (p. ej. "Pack de 2"), se usa esa variante y su precio.
+  - Si solo tiene 1 variante, la opcion "Pack de 2" añade 2 unidades al precio normal
+    (y el carrito lateral las cambia solo por la variante pack cuando exista y sea mas barata).
+{%- endcomment -%}
+{{ 'rg.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign v1 = product.variants.first
+  assign has_v2 = false
+  if product.variants.size > 1
+    assign v2 = product.variants[1]
+    assign has_v2 = true
+  endif
+
+  assign u_price = v1.price
+  assign u_cmp = v1.compare_at_price | default: 0
+
+  if has_v2
+    assign p_id = v2.id
+    assign p_qty = 1
+    assign p_price = v2.price
+    assign p_cmp = v2.compare_at_price | default: 0
+    assign p_avail = v2.available
+  else
+    assign p_id = v1.id
+    assign p_qty = 2
+    assign p_price = v1.price | times: 2
+    assign p_cmp = u_cmp | times: 2
+    assign p_avail = v1.available
+  endif
+  assign two_loose = u_price | times: 2
+  assign p_save = two_loose | minus: p_price
+  if p_cmp <= p_price
+    assign p_cmp = 0
+  endif
+  if u_cmp <= u_price
+    assign u_cmp = 0
+  endif
+
+  assign start_pack = false
+  if section.settings.default_option == 'pack'
+    assign start_pack = true
+  endif
+  if start_pack
+    assign s_id = p_id
+    assign s_qty = p_qty
+    assign s_price = p_price
+    assign s_cmp = p_cmp
+    assign s_avail = p_avail
+  else
+    assign s_id = v1.id
+    assign s_qty = 1
+    assign s_price = u_price
+    assign s_cmp = u_cmp
+    assign s_avail = v1.available
+  endif
+  assign s_pct = 0
+  if s_cmp > s_price
+    assign s_pct = s_cmp | minus: s_price | times: 100.0 | divided_by: s_cmp | round
+  endif
+
+  assign form_id = 'rg-form-' | append: section.id
+  assign r_count = product.metafields.reviews.rating_count.value | default: 0
+  assign r_value = product.metafields.reviews.rating.value.rating | default: 0
+-%}
+
+<section class="rg rg-pdp" id="rg-comprar" data-rg-pdp="{{ section.id }}">
+  <div class="rg-wrap rg-pdp__grid">
+
+    {%- comment -%} Galeria {%- endcomment -%}
+    <div class="rg-gal" data-rg-gal>
+      <div class="rg-gal__track" data-rg-track tabindex="0" aria-label="{{ 'Fotos de ' | append: product.title | escape }}">
+        {%- for media in product.media -%}
+          <div class="rg-gal__item" id="rg-m-{{ section.id }}-{{ forloop.index }}">
+            {%- case media.media_type -%}
+              {%- when 'image' -%}
+                {%- if forloop.first -%}
+                  {{ media.preview_image | image_url: width: 1200 | image_tag: widths: '390, 600, 800, 1000, 1200', sizes: '(min-width: 990px) 560px, 100vw', loading: 'eager', fetchpriority: 'high', alt: media.alt | default: product.title }}
+                {%- else -%}
+                  {{ media.preview_image | image_url: width: 1200 | image_tag: widths: '390, 600, 800, 1000, 1200', sizes: '(min-width: 990px) 560px, 100vw', loading: 'lazy', alt: media.alt | default: product.title }}
+                {%- endif -%}
+              {%- when 'video' -%}
+                {{ media | video_tag: controls: true, muted: true, playsinline: true, preload: 'none', image_size: '1000x' }}
+              {%- when 'external_video' -%}
+                {{ media | external_video_tag: loading: 'lazy' }}
+              {%- else -%}
+                {{ media.preview_image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: product.title }}
+            {%- endcase -%}
+          </div>
+        {%- else -%}
+          <div class="rg-gal__item">{{ 'product-1' | placeholder_svg_tag: 'rg-ph' }}</div>
+        {%- endfor -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="rg-gal__dots" role="group" aria-label="Elegir foto">
+          {%- for media in product.media -%}
+            <button type="button" data-rg-go="{{ forloop.index0 }}" aria-label="Foto {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+          {%- endfor -%}
+        </div>
+        <div class="rg-gal__thumbs" role="group" aria-label="Miniaturas">
+          {%- for media in product.media -%}
+            <button type="button" data-rg-go="{{ forloop.index0 }}" aria-label="Ver foto {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
+              {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Compra {%- endcomment -%}
+    <div class="rg-buy">
+      {%- if section.settings.tag != blank -%}<span class="rg-tag">{{ section.settings.tag | escape }}</span>{%- endif -%}
+      <h1 class="rg-title">{{ product.title | escape }}</h1>
+
+      {%- if section.settings.show_rating -%}
+        <a class="rg-stars" href="#rg-resenas">
+          {%- assign r_pct = r_value | times: 20 -%}
+          <span class="rg-stars__s" aria-hidden="true">★★★★★<span style="width:{{ r_pct }}%">★★★★★</span></span>
+          {%- if r_count > 0 -%}
+            <span>{{ r_value | round: 1 | replace: '.', ',' }} · {{ r_count }} {% if r_count == 1 %}opinión{% else %}opiniones{% endif %}</span>
+          {%- else -%}
+            <span>{{ section.settings.no_reviews_text | escape }}</span>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+
+      <div class="rg-price" aria-live="polite">
+        <span class="rg-price__now" data-rg-now>{{ s_price | money }}</span>
+        <s class="rg-price__old" data-rg-old{% if s_cmp == 0 %} hidden{% endif %}>{% if s_cmp > 0 %}{{ s_cmp | money }}{% endif %}</s>
+        <span class="rg-price__pct" data-rg-pct{% if s_pct == 0 %} hidden{% endif %}>-{{ s_pct }} %</span>
+      </div>
+      {%- if section.settings.price_note != blank and u_cmp > 0 -%}<p class="rg-price__note">{{ section.settings.price_note | escape }}</p>{%- endif -%}
+
+      {%- assign ben = section.blocks | where: 'type', 'benefit' -%}
+      {%- if ben.size > 0 -%}
+        <ul class="rg-ben">
+          {%- for block in ben -%}
+            <li {{ block.shopify_attributes }}><span class="rg-ben__e" aria-hidden="true">{{ block.settings.emoji }}</span><span class="rg-ben__t">{{ block.settings.text }}</span></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- form 'product', product, id: form_id, class: 'rg-form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ s_id }}" data-rg-id>
+        <input type="hidden" name="quantity" value="{{ s_qty }}" data-rg-qty>
+
+        <fieldset class="rg-opts">
+          <legend>{{ section.settings.opts_title | escape }}</legend>
+
+          <label class="rg-opt">
+            <input type="radio" name="rg_opt_{{ section.id }}" value="1"
+              data-id="{{ v1.id }}" data-qty="1" data-price="{{ u_price }}" data-cmp="{{ u_cmp }}" data-pf="{{ u_price | money }}" data-cf="{% if u_cmp > 0 %}{{ u_cmp | money }}{% endif %}" data-avail="{{ v1.available }}"
+              {% unless start_pack %}checked{% endunless %}>
+            <span class="rg-opt__box">
+              <span class="rg-opt__radio" aria-hidden="true"></span>
+              <span class="rg-opt__txt">
+                <span class="rg-opt__name">{{ section.settings.unit_title | escape }}</span>
+                {%- if section.settings.unit_sub != blank -%}<span class="rg-opt__sub">{{ section.settings.unit_sub | escape }}</span>{%- endif -%}
+              </span>
+              <span class="rg-opt__pr"><b>{{ u_price | money }}</b>{% if u_cmp > 0 %}<s>{{ u_cmp | money }}</s>{% endif %}</span>
+            </span>
+          </label>
+
+          {%- if section.settings.show_pack -%}
+            <label class="rg-opt rg-opt--pack">
+              {%- if p_save > 0 and section.settings.pack_badge != blank -%}
+                <span class="rg-opt__badge">{{ section.settings.pack_badge | escape }}</span>
+              {%- elsif section.settings.pack_badge_alt != blank -%}
+                <span class="rg-opt__badge">{{ section.settings.pack_badge_alt | escape }}</span>
+              {%- endif -%}
+              <input type="radio" name="rg_opt_{{ section.id }}" value="2"
+                data-id="{{ p_id }}" data-qty="{{ p_qty }}" data-price="{{ p_price }}" data-cmp="{{ p_cmp }}" data-pf="{{ p_price | money }}" data-cf="{% if p_cmp > 0 %}{{ p_cmp | money }}{% endif %}" data-avail="{{ p_avail }}"
+                {% if start_pack %}checked{% endif %}>
+              <span class="rg-opt__box">
+                <span class="rg-opt__radio" aria-hidden="true"></span>
+                <span class="rg-opt__txt">
+                  <span class="rg-opt__name">{{ section.settings.pack_title | escape }}</span>
+                  <span class="rg-opt__sub">
+                    {%- if p_save > 0 -%}
+                      <b>Ahorras {{ p_save | money }}</b> frente a 2 sueltas
+                    {%- else -%}
+                      {{ section.settings.pack_sub | escape }}
+                    {%- endif -%}
+                  </span>
+                </span>
+                <span class="rg-opt__pr"><b>{{ p_price | money }}</b>{% if p_cmp > 0 %}<s>{{ p_cmp | money }}</s>{% endif %}</span>
+              </span>
+            </label>
+          {%- endif -%}
+        </fieldset>
+
+        <div class="rg-atc">
+          <button type="submit" name="add" class="rg-btn rg-btn--block" data-rg-atc{% unless s_avail %} disabled{% endunless %}>
+            <span data-rg-atc-label>{% if s_avail %}{{ section.settings.atc_text | escape }}{% else %}Agotado{% endif %}</span>
+          </button>
+        </div>
+      {%- endform -%}
+
+      {%- if section.settings.assure != blank -%}
+        <p class="rg-assure">
+          {%- assign parts = section.settings.assure | split: '·' -%}
+          {%- for p in parts -%}<span>{{ p | strip | escape }}</span>{%- endfor -%}
+        </p>
+      {%- endif -%}
+
+      {%- assign infos = section.blocks | where: 'type', 'info' -%}
+      {%- if infos.size > 0 -%}
+        <div class="rg-acc">
+          {%- for block in infos -%}
+            <details {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
+              <summary><span class="rg-acc__e" aria-hidden="true">{{ block.settings.emoji }}</span>{{ block.settings.title | escape }}</summary>
+              <div class="rg-acc__body rg-rte">{{ block.settings.text }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.sticky -%}
+    <div class="rg-sticky" data-rg-sticky aria-hidden="true">
+      <div class="rg-sticky__p">
+        <small>{{ section.settings.sticky_label | default: product.title | escape }}</small>
+        <b data-rg-now>{{ s_price | money }}</b><s data-rg-old{% if s_cmp == 0 %} hidden{% endif %}>{% if s_cmp > 0 %}{{ s_cmp | money }}{% endif %}</s>
+      </div>
+      <button type="submit" form="{{ form_id }}" class="rg-btn" tabindex="-1" data-rg-atc{% unless s_avail %} disabled{% endunless %}>
+        <span data-rg-atc-label>{% if s_avail %}{{ section.settings.atc_text | escape }}{% else %}Agotado{% endif %}</span>
+      </button>
+    </div>
+  {%- endif -%}
+</section>
+
+<script>
+  (function(){
+    var root=document.querySelector('[data-rg-pdp="{{ section.id }}"]');if(!root)return;
+    var ATC={{ section.settings.atc_text | json }};
+    /* galeria: puntos y miniaturas */
+    var track=root.querySelector('[data-rg-track]'),gos=root.querySelectorAll('[data-rg-go]');
+    function mark(i){gos.forEach(function(b){b.setAttribute('aria-current',+b.getAttribute('data-rg-go')===i?'true':'false')})}
+    gos.forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-rg-go');track.scrollTo({left:track.clientWidth*i,behavior:'smooth'});mark(i)})});
+    if(track){var tt;track.addEventListener('scroll',function(){clearTimeout(tt);tt=setTimeout(function(){mark(Math.round(track.scrollLeft/track.clientWidth))},80)},{passive:true})}
+    /* selector 1 unidad / pack */
+    var idI=root.querySelector('[data-rg-id]'),qI=root.querySelector('[data-rg-qty]');
+    root.querySelectorAll('input[type=radio][name^="rg_opt_"]').forEach(function(r){
+      r.addEventListener('change',function(){
+        if(!r.checked)return;
+        idI.value=r.dataset.id;qI.value=r.dataset.qty;
+        var p=+r.dataset.price,c=+r.dataset.cmp,ok=r.dataset.avail==='true';
+        root.querySelectorAll('[data-rg-now]').forEach(function(e){e.textContent=r.dataset.pf});
+        root.querySelectorAll('[data-rg-old]').forEach(function(e){e.hidden=!(c>p);e.textContent=c>p?r.dataset.cf:''});
+        var pc=root.querySelector('[data-rg-pct]');if(pc){pc.hidden=!(c>p);if(c>p)pc.textContent='-'+Math.round((c-p)*100/c)+' %'}
+        root.querySelectorAll('[data-rg-atc]').forEach(function(b){b.disabled=!ok;var l=b.querySelector('[data-rg-atc-label]');if(l)l.textContent=ok?ATC:'Agotado'});
+      });
+    });
+    /* barra fija: aparece cuando el boton principal sale de la pantalla */
+    var st=root.querySelector('[data-rg-sticky]'),main=root.querySelector('.rg-atc');
+    if(st&&main&&'IntersectionObserver' in window){
+      new IntersectionObserver(function(en){
+        var e=en[0],below=e.boundingClientRect.top<0;
+        var on=!e.isIntersecting&&below;st.classList.toggle('is-on',on);st.setAttribute('aria-hidden',on?'false':'true');
+        var b=st.querySelector('button');if(b)b.tabIndex=on?0:-1;
+      }).observe(main);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "RojaGlow · Compra",
+  "tag": "div",
+  "settings": [
+    { "type": "header", "content": "Cabecera" },
+    { "type": "text", "id": "tag", "label": "Etiqueta pequeña", "default": "Novedad" },
+    { "type": "checkbox", "id": "show_rating", "label": "Mostrar valoración", "default": true },
+    { "type": "text", "id": "no_reviews_text", "label": "Texto cuando aún no hay reseñas", "default": "Aún sin opiniones · sé de los primeros" },
+    { "type": "text", "id": "price_note", "label": "Nota bajo el precio (solo si hay precio tachado)", "default": "Precio anterior: el más bajo de los últimos 30 días.", "info": "Por ley el precio tachado debe ser el más bajo de los 30 días anteriores. Déjalo vacío para ocultarlo." },
+    { "type": "header", "content": "Selector de unidades" },
+    { "type": "text", "id": "opts_title", "label": "Título del selector", "default": "Elige tu opción" },
+    { "type": "text", "id": "unit_title", "label": "Opción 1 · título", "default": "1 unidad" },
+    { "type": "text", "id": "unit_sub", "label": "Opción 1 · subtítulo", "default": "Para empezar tu rutina" },
+    { "type": "checkbox", "id": "show_pack", "label": "Mostrar pack de 2", "default": true },
+    { "type": "text", "id": "pack_title", "label": "Pack · título", "default": "Pack de 2" },
+    { "type": "text", "id": "pack_sub", "label": "Pack · subtítulo (si no hay descuento de pack)", "default": "Una para ti y otra para regalar" },
+    { "type": "text", "id": "pack_badge", "label": "Pack · etiqueta cuando el pack tiene descuento", "default": "Mejor precio por unidad" },
+    { "type": "text", "id": "pack_badge_alt", "label": "Pack · etiqueta cuando no hay descuento", "default": "Ideal para compartir" },
+    { "type": "select", "id": "default_option", "label": "Opción marcada al entrar", "options": [ { "value": "unit", "label": "1 unidad" }, { "value": "pack", "label": "Pack de 2" } ], "default": "unit" },
+    { "type": "paragraph", "content": "El pack usa la 2.ª variante del producto (créala como \"Pack de 2\" con su precio). Si no existe, el pack añade 2 unidades al precio normal." },
+    { "type": "header", "content": "Botón" },
+    { "type": "text", "id": "atc_text", "label": "Texto del botón", "default": "Añadir al carrito" },
+    { "type": "text", "id": "assure", "label": "Línea bajo el botón (separa con ·)", "default": "Pago seguro · Contrarreembolso · Envío 2-5 días" },
+    { "type": "checkbox", "id": "sticky", "label": "Botón fijo abajo en móvil", "default": true },
+    { "type": "text", "id": "sticky_label", "label": "Texto pequeño del botón fijo", "default": "RojaGlow · Gafas de luz roja" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Beneficio",
+      "settings": [
+        { "type": "text", "id": "emoji", "label": "Emoji", "default": "✨" },
+        { "type": "inline_richtext", "id": "text", "label": "Texto", "default": "Beneficio" }
+      ]
+    },
+    {
+      "type": "info",
+      "name": "Desplegable",
+      "settings": [
+        { "type": "text", "id": "emoji", "label": "Emoji", "default": "📦" },
+        { "type": "text", "id": "title", "label": "Título", "default": "Título" },
+        { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Texto</p>" },
+        { "type": "checkbox", "id": "open", "label": "Abierto al cargar", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RojaGlow · Compra" }]
+}
+{% endschema %}

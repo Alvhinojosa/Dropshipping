@@ -1,0 +1,21 @@
+{%- comment -%} RojaGlow: barra superior solo de esta plantilla {%- endcomment -%}
+{{ 'rg.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.text != blank -%}
+  <div class="rg">
+    <div class="rg-top"{% if section.settings.bg != blank %} style="background:{{ section.settings.bg }};color:{{ section.settings.color }}"{% endif %}>
+      {{ section.settings.text }}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "RojaGlow · Barra superior",
+  "settings": [
+    { "type": "inline_richtext", "id": "text", "label": "Texto", "default": "<b>Envío gratis</b> en 2-5 días laborables · Pago contrarreembolso disponible" },
+    { "type": "color", "id": "bg", "label": "Fondo", "default": "#2B1E1B" },
+    { "type": "color", "id": "color", "label": "Texto", "default": "#FFFFFF" }
+  ],
+  "presets": [{ "name": "RojaGlow · Barra superior" }]
+}
+{% endschema %}
