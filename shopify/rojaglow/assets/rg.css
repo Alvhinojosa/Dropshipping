@@ -18,7 +18,7 @@
 .rg-wrap{max-width:1160px;margin:0 auto;padding:0 16px}
 .rg-sec{padding:56px 0}
 @media(min-width:750px){.rg-wrap{padding:0 28px}.rg-sec{padding:88px 0}}
-.rg-h2{font-size:clamp(26px,6.4vw,40px);text-align:center;max-width:22ch;margin:0 auto}
+.rg .rg-h2{font-size:clamp(26px,6.4vw,40px);text-align:center;max-width:22ch;margin:0 auto}
 .rg-lead{color:var(--rg-muted);text-align:center;max-width:56ch;margin:14px auto 0;font-size:17px}
 .rg-rte p+p{margin-top:12px}
 .rg-rte strong{color:var(--rg-ink)}
@@ -140,7 +140,7 @@
 .rg-ti__media .rg-ph{width:100%;height:100%;background:var(--rg-blush);fill:var(--rg-accent);opacity:.45}
 .rg-ti__body{display:flex;flex-direction:column;gap:16px}
 .rg-ti--center .rg-ti__body{max-width:760px;margin:0 auto;text-align:center;align-items:center}
-.rg-ti__body .rg-h2{text-align:inherit;margin:0;max-width:20ch}
+.rg .rg-ti__body .rg-h2{text-align:inherit;margin:0;max-width:20ch}
 .rg-ti__p{font-size:17px;color:var(--rg-muted);max-width:60ch}
 .rg-ti__p strong{color:var(--rg-ink)}
 .rg-cards{display:grid;gap:12px;width:100%;margin:8px 0}
